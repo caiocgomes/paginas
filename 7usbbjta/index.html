@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do LLM ao harness · Estrutura dos pontos 1 a 4</title>
+<meta name="description" content="Estrutura dos pontos 1 a 4 do curso de sistemas agênticos: LLM, do LLM ao agente, harness e harness de coding. Material de preparação para o professor.">
+<style>
+:root{
+  --papel:#f5f2ea;
+  --cartao:#fffdf7;
+  --tinta:#1c1c19;
+  --suave:#5a594f;
+  --linha:#d9d3c4;
+  --acento:#124e46;
+  --acento-forte:#0b3a33;
+  --acento-fraco:#e3ece7;
+  --noite:#102b27;
+  --noite-texto:#f5f2e8;
+  --noite-suave:#b6c9c0;
+  --largo:760px;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--papel);
+  color:var(--tinta);
+  font-family:var(--serif);
+  font-size:1.0625rem;
+  line-height:1.68;
+  -webkit-text-size-adjust:100%;
+  overflow-wrap:break-word;
+}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--tinta);font-weight:700}
+h1{margin:0 0 .6rem;font-size:clamp(2.5rem,10vw,4.4rem);line-height:1.02;letter-spacing:-.025em;font-weight:750}
+h2{margin:0 0 .85rem;font-size:clamp(1.65rem,5.2vw,2.15rem);line-height:1.16;letter-spacing:-.015em}
+h3{margin:2.1rem 0 .8rem;font-size:clamp(1.12rem,3.4vw,1.28rem);line-height:1.28}
+h4{margin:0 0 .25rem;font-size:1.02rem;line-height:1.32}
+p{margin:0 0 1.05rem}
+a{color:var(--acento);text-underline-offset:.18em}
+a:hover{color:var(--acento-forte)}
+a:focus-visible,.btn:focus-visible{outline:3px solid #7fb3a4;outline-offset:3px;border-radius:4px}
+
+.capa{background:var(--noite);color:var(--noite-texto);padding:clamp(2.6rem,9vw,5.5rem) 1.25rem clamp(2rem,6vw,3.6rem)}
+.capa-inner{max-width:var(--largo);margin:0 auto}
+.eyebrow{font-family:var(--sans);font-size:.76rem;font-weight:650;letter-spacing:.15em;text-transform:uppercase;color:#9fc7bb;margin:0 0 1.4rem}
+.capa h1{color:var(--noite-texto)}
+.sub{font-family:var(--serif);font-size:clamp(1.2rem,4vw,1.55rem);line-height:1.3;color:#dbe7e0;margin:0 0 1.6rem;font-style:italic}
+.tese{font-size:clamp(1.08rem,3.2vw,1.32rem);line-height:1.5;border-left:3px solid #86b9a9;padding:.25rem 0 .25rem 1.1rem;margin:0 0 1.8rem;max-width:46rem;color:#f2efe2}
+.capa .meta{font-family:var(--sans);font-size:.85rem;color:var(--noite-suave);margin:0 0 1.6rem}
+.btn{display:inline-block;background:#f1e7cd;color:#17231e;text-decoration:none;font-family:var(--sans);font-weight:700;font-size:.98rem;padding:.78rem 1.15rem;border-radius:999px;border:2px solid transparent;transition:background .15s ease}
+.btn:hover{background:#fff5da;color:#17231e}
+.btn-nota{font-family:var(--sans);font-size:.82rem;color:var(--noite-suave);margin:.7rem 0 0}
+
+main{max-width:var(--largo);margin:0 auto;padding:2.4rem 1.25rem 3.5rem}
+
+nav.indice{margin:0 0 2.6rem;padding:1.1rem 1.15rem 1.15rem;background:var(--cartao);border:1px solid var(--linha);border-radius:14px}
+nav.indice .rotulo{margin:0 0 .65rem}
+nav.indice ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.42rem .5rem}
+nav.indice a{display:inline-block;text-decoration:none;font-family:var(--sans);font-size:.85rem;line-height:1.35;padding:.34rem .72rem;border-radius:999px;background:var(--acento-fraco);color:var(--acento-forte)}
+nav.indice a:hover{background:#d2e2dc}
+
+.rotulo{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--suave);margin:0 0 .45rem}
+.secao{padding-top:2.3rem;margin-top:2.9rem;border-top:1px solid var(--linha)}
+.secao:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.ponto-num{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--acento);margin:0 0 .4rem}
+.pergunta{font-family:var(--sans);font-size:.98rem;font-weight:650;line-height:1.5;color:var(--acento-forte);background:var(--acento-fraco);border-left:4px solid var(--acento);border-radius:0 10px 10px 0;padding:.66rem .9rem;margin:0 0 1.45rem}
+.texto-abertura{margin-bottom:1.1rem}
+
+.topico{border-left:2px solid var(--linha);padding-left:.95rem;margin:0 0 1.25rem}
+.topico:last-child{margin-bottom:0}
+.topico p{margin:0}
+
+ul.lista{list-style:none;margin:0 0 1.15rem;padding:0;display:grid;gap:.62rem}
+ul.lista li{position:relative;padding-left:1.05rem}
+ul.lista li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--acento)}
+
+dl.pares{display:grid;gap:.55rem;margin:.2rem 0 1.2rem}
+dl.pares div{background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:.58rem .82rem}
+dl.pares dt{font-family:var(--sans);font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);margin:0 0 .12rem}
+dl.pares dd{margin:0}
+
+.saida{margin:1.9rem 0 0;background:var(--cartao);border:1px solid var(--linha);border-left:4px solid var(--acento);border-radius:10px;padding:.9rem 1rem 1rem}
+.saida .rotulo{color:var(--acento);margin-bottom:.2rem}
+.saida p{margin:0;font-size:1.1rem;line-height:1.45;font-weight:700}
+.transicao{margin:1.15rem 0 0;color:var(--suave)}
+.transicao strong{color:var(--tinta)}
+.voltar{margin:.55rem 0 0;font-family:var(--sans);font-size:.84rem}
+.voltar a{text-decoration:none;border-bottom:1px solid var(--linha);padding-bottom:1px}
+
+.mapa-pontos{list-style:none;margin:.3rem 0 1.4rem;padding:0;display:grid;gap:.75rem;counter-reset:mp}
+.mapa-pontos li{background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:.8rem .95rem}
+.mapa-pontos a{display:block;text-decoration:none;color:var(--tinta);font-family:var(--sans);font-weight:700;line-height:1.35;font-size:1rem}
+.mapa-pontos a:hover{color:var(--acento)}
+.mapa-pontos .mp-num{color:var(--acento);margin-right:.35rem}
+.mapa-pontos .mp-pergunta{margin:.2rem 0 0;font-size:.93rem;color:var(--suave)}
+.gancho-curto{margin:0;font-size:1rem;color:var(--suave)}
+.gancho-curto strong{color:var(--tinta)}
+
+.bloco-tese{margin:1.4rem 0 0;background:var(--noite);color:var(--noite-texto);border-radius:14px;padding:1.25rem 1.2rem}
+.bloco-tese .rotulo{color:#9fc7bb;margin-bottom:.35rem}
+.bloco-tese p{font-size:1.18rem;line-height:1.45;margin:0;font-weight:700}
+
+footer{background:var(--noite);color:var(--noite-suave);padding:2rem 1.25rem 2.4rem}
+.footer-inner{max-width:var(--largo);margin:0 auto}
+footer p{margin:0 0 .35rem;font-family:var(--sans);font-size:.82rem;line-height:1.5}
+footer a{color:#cfe3da}
+
+@media (min-width:900px){
+  .topico{padding-left:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+@media print{
+  .capa{background:#fff;color:#000;padding:1rem 0}
+  .capa h1,.sub,.tese,.capa .meta,.btn-nota{color:#000}
+  nav.indice,.voltar{display:none}
+  .secao{break-inside:avoid-page}
+  footer{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<header class="capa">
+  <div class="capa-inner">
+    <p class="eyebrow">FTS Assinatura · Sistemas agênticos</p>
+    <h1>Do LLM ao harness</h1>
+    <p class="sub">Estrutura dos pontos 1 a 4</p>
+    <p class="tese">O LLM é o teto; a harness é o processo; entender a harness é saber onde o processo para.</p>
+    <p class="meta">Material de preparação para o professor. Dezembro de 2026.</p>
+    <a class="btn" href="curso-sistemas-agenticos-pontos-1-4.pdf" type="application/pdf">Abrir o PDF (13 páginas)</a>
+    <p class="btn-nota">O PDF é a versão completa, para leitura ou download.</p>
+  </div>
+</header>
+
+<main>
+  <nav class="indice" aria-label="Índice da página">
+    <p class="rotulo">Nesta página</p>
+    <ol>
+      <li><a href="#como-usar">Como usar</a></li>
+      <li><a href="#mapa">Mapa do curso</a></li>
+      <li><a href="#ponto-1">1. LLM</a></li>
+      <li><a href="#ponto-2">2. Do LLM ao agente</a></li>
+      <li><a href="#ponto-3">3. Harness</a></li>
+      <li><a href="#ponto-4">4. Harness de coding</a></li>
+      <li><a href="#fora">O que não entra</a></li>
+      <li><a href="#gancho">Gancho do ponto 5</a></li>
+    </ol>
+  </nav>
+
+  <section class="secao" id="como-usar">
+    <h2>Como usar este material</h2>
+    <p>Este documento é a estrutura dos quatro primeiros pontos do curso. Não é página de venda e não é o curso de construção de harness. O foco é a arquitetura para usar e estender harnesses: o que existe em volta do modelo e onde essa arquitetura para.</p>
+    <p>A ordem importa: cada ponto responde à pergunta que o anterior deixou aberta. O caso é um só do começo ao fim: um teste que falha em um repositório pequeno.</p>
+    <p>Cada ponto tem a mesma ossatura: <strong>tese</strong>, <strong>abertura</strong>, <strong>tópicos</strong>, <strong>demonstração</strong>, <strong>o aluno sai sabendo</strong> e <strong>transição</strong>. As demonstrações descrevem o que precisa ficar visível, não o que dizer.</p>
+  </section>
+
+  <section class="secao" id="mapa">
+    <h2>Mapa do curso</h2>
+    <p class="pergunta">Pergunta central do curso: o que falta para o modelo resolver isso?</p>
+
+    <h3>O caso condutor</h3>
+    <p>Um repositório Python pequeno, com dois módulos de código e um arquivo de teste. Um teste de fronteira falha: no valor exato do limite, a função aplica a faixa de desconto errada. O teste é reproduzível com um comando, o diff é pequeno e o repositório está sob git. Caso de ensino sintético.</p>
+
+    <h3>Os quatro pontos</h3>
+    <ol class="mapa-pontos">
+      <li>
+        <a href="#ponto-1"><span class="mp-num">1.</span> LLM: o que o modelo é e o que ele não é</a>
+        <p class="mp-pergunta">Pergunta central: por que ele não sabe?</p>
+      </li>
+      <li>
+        <a href="#ponto-2"><span class="mp-num">2.</span> Do LLM ao agente: o que aparece quando o modelo pode agir</a>
+        <p class="mp-pergunta">Pergunta central: o que muda quando ele pode agir?</p>
+      </li>
+      <li>
+        <a href="#ponto-3"><span class="mp-num">3.</span> Harness: o que faz a ação ser confiável</a>
+        <p class="mp-pergunta">Pergunta central: o que faz a ação ser confiável?</p>
+      </li>
+      <li>
+        <a href="#ponto-4"><span class="mp-num">4.</span> Harness de coding: o caso onde a verdade é barata</a>
+        <p class="mp-pergunta">Pergunta central: onde a verdade é barata?</p>
+      </li>
+    </ol>
+
+    <p class="gancho-curto"><strong>Ponto 5, só o gancho:</strong> quando o ambiente para de dar prova barata.</p>
+  </section>
+
+  <section class="secao" id="ponto-1">
+    <p class="ponto-num">Ponto 1</p>
+    <h2>LLM: o que o modelo é e o que ele não é</h2>
+    <p class="pergunta">Pergunta central: por que ele não sabe?</p>
+
+    <p><strong>Tese.</strong> O LLM é uma função de linguagem: recebe texto e devolve texto. Não tem objetivo próprio, estado entre chamadas nem ação sobre o mundo. É o teto do que o sistema consegue produzir; não é o sistema que age.</p>
+    <p class="texto-abertura"><strong>Abertura.</strong> O modelo recebe o trecho de uma função e a mensagem do teste que falha. Devolve um patch plausível, bem explicado, dentro do formato certo. Aplicado ao repositório, o patch não compila: chama um helper com a assinatura errada. Ou o teste continua vermelho, porque a causa estava em outro arquivo. O modelo não tinha como saber. A pergunta fica no ar: por que ele não sabe?</p>
+
+    <h3>Tópicos</h3>
+
+    <article class="topico">
+      <h4>Previsor de texto</h4>
+      <p>A operação central do modelo é prever o próximo token a partir do que está no contexto. Instruções e treinamento moldam o comportamento, mas a interface continua a mesma: entra texto, sai texto. O modelo não tem objetivo próprio, não guarda estado entre chamadas, não tem ferramentas e não tem acesso ao mundo fora do contexto. O que parece memória é texto que alguém reinjetou na chamada seguinte.</p>
+    </article>
+
+    <article class="topico">
+      <h4>O que ele faz bem</h4>
+      <p>Ler código, resumir um arquivo, explicar uma mensagem de erro, propor um patch e escrever texto técnico. A competência é real e é justamente por isso que o patch engana. "Plausível" é a palavra precisa: a forma está certa; a hipótese sobre a causa pode estar errada.</p>
+    </article>
+
+    <article class="topico">
+      <h4>O que ele não faz sozinho</h4>
+      <p>Não vê o repositório além do trecho que entrou no contexto. Não executa o teste. Não observa o resultado. Não corrige com base no que aconteceu. Não lembra da chamada anterior. A lista não é uma lista de defeitos de um produto específico: é a consequência direta do que a função é.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Contexto</h4>
+      <p>O que entra é o que cabe na janela: o trecho, o erro, a instrução, talvez um arquivo inteiro. O que fica de fora (outros arquivos, configuração, histórico, saída de teste) não existe para a geração. Quando a informação não cabe, alguém precisa selecionar, resumir ou cortar. O corte não é neutro, e o modelo não sabe o que ficou de fora, a menos que o texto diga. Mais contexto não é automaticamente melhor: o que importa é o que é relevante e o que foi omitido sem aviso.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Fluência não é evidência</h4>
+      <p>O texto sai bem escrito porque o modelo foi treinado para produzir continuação plausível e resposta útil, não para certificar que um programa passa num teste. Coerência textual e correção factual são coisas diferentes. Um patch pode ser convincente e falhar. A facilidade com que o leitor aceita o texto não mede a probabilidade de o código funcionar.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Resposta e ação</h4>
+      <p>A resposta muda o contexto; a ação muda o estado do mundo: arquivo, banco, fila, deploy. Neste ponto, o modelo só produz texto. Aplicar o patch, rodar o teste e ler a saída são atos de fora. A diferença parece banal e é a dobradiça do curso inteiro.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Erro comum</h4>
+      <p>Achar que mais contexto ou uma instrução melhor transforma o modelo em verificador. O modelo não vê o efeito do próprio texto; a verificação continua fora.</p>
+    </article>
+
+    <h3>Demonstração</h3>
+    <p>Colar no modelo o trecho e a mensagem de erro, pedir o patch e aplicar o patch no repositório. Rodar o mesmo teste, no mesmo comando, que o aluno já viu falhar. O teste pode continuar falhando; o patch pode nem aplicar. A demonstração precisa ser feita com modelo real e repositório aberto. O ponto não é rir do erro: é mostrar o que o modelo não podia ver, o arquivo que faltava, a assinatura real, a saída do teste. Se o patch passar por acaso, a pergunta muda de "por que falhou" para "como saber se ele acertou por acidente".</p>
+
+    <div class="saida">
+      <p class="rotulo">O aluno sai sabendo</p>
+      <p>O LLM é uma função de linguagem. Não é o sistema que age.</p>
+    </div>
+    <p class="transicao"><strong>Transição.</strong> Falta a ele um corpo: um loop e ferramentas.</p>
+    <p class="voltar"><a href="#mapa">Voltar ao mapa</a></p>
+  </section>
+
+  <section class="secao" id="ponto-2">
+    <p class="ponto-num">Ponto 2</p>
+    <h2>Do LLM ao agente: o que aparece quando o modelo pode agir</h2>
+    <p class="pergunta">Pergunta central: o que muda quando ele pode agir?</p>
+
+    <p><strong>Tese.</strong> Agente não é um modelo novo. É um modo de operar o modelo: um loop em que o modelo escolhe uma ação, o sistema executa, o resultado volta ao contexto e o ciclo continua até um critério de parada.</p>
+    <p class="texto-abertura"><strong>Abertura.</strong> O mesmo bug, agora com leitura de arquivo, edição e execução de teste. O modelo pede para ler o teste, recebe o conteúdo, pede o módulo, propõe uma edição, pede para rodar o teste, vê a falha e tenta de novo. A diferença entre as duas rodadas não está na inteligência do modelo. Está no que ele pode ver e fazer entre uma chamada e a seguinte.</p>
+
+    <h3>Tópicos</h3>
+
+    <article class="topico">
+      <h4>Agente como padrão de operação</h4>
+      <p>Um agente se define por seis elementos: um objetivo, um modelo, ferramentas, observação, um loop e um critério de parada. O modelo continua o mesmo. O que apareceu foi um arranjo em volta dele: um objetivo declarado, ações disponíveis, um canal para o resultado das ações e uma regra que diz quando o ciclo termina.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Tool calling</h4>
+      <p>O modelo não executa nada. Ele devolve uma escolha estruturada: o nome da ferramenta e os argumentos. O sistema valida a chamada, executa a ferramenta e devolve o resultado ao contexto, como mais um trecho de texto, inclusive quando o resultado é erro ou código de saída diferente de zero. Chamar ferramenta é uma forma de previsão de texto: o modelo prevê qual chamada faz sentido. Quem abre o arquivo e roda o comando é o programa.</p>
+    </article>
+
+    <article class="topico">
+      <h4>O loop</h4>
+      <p>Planejar, agir, observar, corrigir. Uma chamada só não consegue corrigir porque a correção depende de uma observação que ainda não existe: a saída do teste. Sem essa observação, a segunda tentativa teria exatamente a mesma informação da primeira. O loop é o que fabrica a observação e a devolve ao modelo. O ciclo mínimo tem uma entrada (o problema), uma ação, uma observação e uma condição de saída.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Estado</h4>
+      <p>Há três estados diferentes no jogo. O contexto da conversa é reenviado a cada chamada e cresce com resultados de ferramenta, diffs e saídas de teste. O estado do ambiente (arquivos, banco, git) vive fora do modelo e só chega a ele pela próxima ferramenta. O estado do próprio harness (contador de passos, orçamento, permissões já concedidas) controla o loop e pode ou não ser visível ao modelo. Quando a compactação corta o histórico, a observação antiga sai do contexto, mas o efeito dela no arquivo permanece. Confundir o que o modelo lembra com o que o mundo guarda é uma fonte comum de erro.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Os primeiros problemas</h4>
+      <p>Loop infinito: duas edições iguais, o mesmo teste falhando e nenhuma regra que pare. Ação sem permissão: o comando destrutivo estava disponível e ninguém pediu aprovação. Erro que o modelo não vê: o processo falhou, mas só um resumo foi devolvido e o código de saída se perdeu. Custo subindo: cada volta reenvia o contexto acumulado, então o preço cresce mais rápido que o número de passos. Nenhum desses problemas é de inteligência. Todos são de controle.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Agente é comportamento; harness é o programa</h4>
+      <p>"O agente leu o arquivo e editou" descreve um comportamento. "O harness expôs a ferramenta de leitura, executou a ferramenta de edição e devolveu o resultado ao contexto" aponta o mecanismo. A primeira frase é útil para contar o que aconteceu; a segunda é a que permite consertar quando não acontece. Guardar essa distinção é o que permite sair do ponto 2 sem achar que agente é um tipo de modelo.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Erro comum</h4>
+      <p>Chamar de agente qualquer chamada com ferramenta e de harness qualquer prompt de sistema. Sem loop com observação e estado, não há agente; sem programa que controle o loop, não há harness.</p>
+    </article>
+
+    <h3>Demonstração</h3>
+    <p>Mostrar a trajetória, não só o resultado. Um trace de seis ou sete passos: ler o teste, ler o módulo, propor edição, rodar o teste, falhar, ler a saída, propor nova edição, rodar de novo, passar. Mostrar as chamadas de ferramenta e as observações como aparecem no contexto. O aluno vê que não houve mágica, houve loop. Se a primeira edição falhar, melhor: o erro faz parte da trajetória. Vale rodar a mesma tarefa duas vezes: uma com chamada única e outra em loop, para que a diferença fique visível.</p>
+
+    <div class="saida">
+      <p class="rotulo">O aluno sai sabendo</p>
+      <p>Agente não é um modelo novo. É um modo de operar o modelo.</p>
+    </div>
+    <p class="transicao"><strong>Transição.</strong> O loop funciona uma vez. Por que ainda é frágil?</p>
+    <p class="voltar"><a href="#mapa">Voltar ao mapa</a></p>
+  </section>
+
+  <section class="secao" id="ponto-3">
+    <p class="ponto-num">Ponto 3</p>
+    <h2>Harness: o que faz a ação ser confiável</h2>
+    <p class="pergunta">Pergunta central: o que faz a ação ser confiável?</p>
+
+    <p><strong>Tese.</strong> Harness é a camada que transforma o loop em processo: monta o contexto, controla o que pode ser feito, guarda o que aconteceu, verifica o resultado e impõe limites. Não é a inteligência. É o que transforma ação em ação verificável.</p>
+    <p class="texto-abertura"><strong>Abertura.</strong> O mesmo loop, agora com uma peça removida de cada vez. Sem teste, ele para no primeiro patch plausível, porque nada contradiz o texto. Sem permissão, executa qualquer coisa que o modelo escolher, inclusive o que ninguém pediu. Sem contexto, esquece o que viu dois passos atrás e repete a tentativa. O loop sozinho não sabe o que é sucesso. A harness é o que mantém as peças que respondem por ele.</p>
+
+    <h3>Tópicos</h3>
+
+    <article class="topico">
+      <h4>Definição operacional</h4>
+      <p>A harness é o programa que monta o contexto, roda o loop, executa ferramentas sob permissão, guarda estado, registra o que aconteceu, verifica o resultado e impõe limites de passos, tempo e custo. Em uma frase: é o programa que dá corpo ao agente e presta contas por ele. No inglês, harness é o arreio: a correia que liga a força do animal ao trabalho. O arreio não puxa; ele transmite e contém. A metáfora ajuda a lembrar que a harness não é a força.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Anatomia geral, uma frase por peça</h4>
+      <ul class="lista">
+        <li><strong>Cliente do modelo.</strong> Faz a chamada, trata erro e devolve texto e pedidos de ferramenta.</li>
+        <li><strong>Contexto e compactação.</strong> Monta o que entra em cada chamada e decide o que é resumido ou cortado quando o espaço aperta.</li>
+        <li><strong>Ferramentas.</strong> Expõe as ações disponíveis com nome, entrada e saída bem definidas.</li>
+        <li><strong>Loop e critério de parada.</strong> Repete o ciclo até uma condição explícita de sucesso, falha ou desistência.</li>
+        <li><strong>Permissões e aprovação.</strong> Separa o que pode ser feito sem pergunta, o que exige um sim humano e o que está proibido.</li>
+        <li><strong>Estado, log e rollback.</strong> Guarda o que mudou, registra o que aconteceu e oferece um caminho de volta.</li>
+        <li><strong>Verificação.</strong> Roda o teste, a compilação, o lint ou o critério de aceite que decide se o resultado vale.</li>
+        <li><strong>Orçamento de passos, tempo e custo.</strong> Impõe um teto que o loop não pode ultrapassar.</li>
+      </ul>
+    </article>
+
+    <article class="topico">
+      <h4>As quatro perguntas</h4>
+      <p>Toda harness pode ser lida com as mesmas quatro perguntas. O que ele vê: o cliente do modelo e o contexto que chega até ele. O que ele pode fazer: as ferramentas expostas e o que exige permissão. Como ele prova: a verificação, junto com o estado, o log e o rollback que tornam a prova auditável e reversível. Quando ele para: o critério de parada e o orçamento. Quando um agente falha, vale localizar qual das quatro perguntas ficou sem resposta. Na prática, quase sempre é a prova ou o ponto de parada.</p>
+    </article>
+
+    <article class="topico">
+      <h4>O que a harness não é</h4>
+      <p>Não é prompt: o prompt é um texto; a harness é o programa que decide quando enviá-lo, com o que e depois do quê. Não é framework: o framework é uma biblioteca; a harness é o arranjo concreto de loop, ferramentas, permissões, estado e verificação. Não é o modelo: o modelo prevê texto; a harness está fora dele e o cerca. Não é um "wrapper mágico": ela não adiciona capacidade que o modelo não tem; organiza o que ele vê e o que pode fazer, e cobra a prova.</p>
+    </article>
+
+    <article class="topico">
+      <h4>O teste do swap</h4>
+      <p>Troque o modelo e veja o que permanece. Contexto, ferramentas, permissões, loop, verificação, log e orçamento continuam no lugar; o que muda é a qualidade de cada passo. O que permanece é a harness. É o teste mais direto para separar as contribuições quando alguém atribui o resultado ao "modelo" ou à "ferramenta".</p>
+    </article>
+
+    <article class="topico">
+      <h4>A consequência central</h4>
+      <p>O mesmo modelo pode ser um chat que sugere um patch ou um agente que conserta o teste. A diferença entre os dois não está nos pesos. Está no que existe em volta: o que ele vê, o que pode fazer, o que precisa provar e quando para.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Erro comum</h4>
+      <p>Tratar a harness como um prompt maior. O prompt muda o que é dito; a harness decide o que é visto, executado, provado e até quando.</p>
+    </article>
+
+    <h3>Demonstração</h3>
+    <p>A mesma tarefa, agora com trace. Rodar a resolução com registro de tudo: o que leu, o que executou, o que mudou, o que verificou e onde parou. Mostrar primeiro a versão sem verificação, que para no patch plausível, e depois a versão com verificação, em que o teste decide se o loop continua. Lado a lado, a diferença não é a qualidade da resposta: é a presença de um juiz externo. Se der, desligar uma peça por vez, teste, permissão, contexto, e mostrar o que muda. O trace é o documento da harness: cada linha é uma peça em funcionamento.</p>
+
+    <div class="saida">
+      <p class="rotulo">O aluno sai sabendo</p>
+      <p>Harness não é a inteligência. É a camada que transforma ação em ação verificável.</p>
+    </div>
+    <p class="transicao"><strong>Transição.</strong> A anatomia está clara. Qual caso concreto deixa essa anatomia mais visível?</p>
+    <p class="voltar"><a href="#mapa">Voltar ao mapa</a></p>
+  </section>
+
+  <section class="secao" id="ponto-4">
+    <p class="ponto-num">Ponto 4</p>
+    <h2>Harness de coding: o caso onde a verdade é barata</h2>
+    <p class="pergunta">Pergunta central: onde a verdade é barata?</p>
+
+    <p><strong>Tese.</strong> Coding harness é um harness geral em um ambiente onde a verdade é barata. O teste diz se funcionou, o diff mostra o que mudou e o git devolve o estado. Por isso o código é o caso canônico para ver a anatomia trabalhando.</p>
+    <p class="texto-abertura"><strong>Abertura.</strong> O mesmo bug resolvido no Claude Code ou no Codex. Acompanhar o trabalho por dentro: o plano curto do começo, as chamadas de ferramenta, a leitura dos arquivos, a edição, o comando de teste, o diff que aparece e a permissão que o harness pede antes de sair do caminho seguro. O teste passa. A pergunta não é "que modelo é esse"; é "que peças apareceram para que o resultado fosse verificável".</p>
+
+    <h3>Tópicos</h3>
+
+    <article class="topico">
+      <h4>Por que código é o caso canônico</h4>
+      <p>Compilador e teste dão verificação barata: o resultado é passa ou falha, com uma linha de comando. Git dá estado e rollback: o ponto de partida está registrado e o experimento pode ser desfeito. O diff dá revisão: a mudança é legível antes de ser aceita. O repositório dá contexto: arquivos, imports, configuração e histórico. O shell dá ação: ler, editar, executar, testar. Em outros domínios, um memo ou uma decisão não têm teste unitário; em código, a prova custa um comando.</p>
+    </article>
+
+    <article class="topico">
+      <h4>A anatomia geral aplicada ao coding</h4>
+      <dl class="pares">
+        <div><dt>O que ele vê</dt><dd>Repositório, arquivos, busca, saída de teste, diff.</dd></div>
+        <div><dt>O que ele pode fazer</dt><dd>Ler, editar, executar, testar, usar git.</dd></div>
+        <div><dt>O que exige permissão</dt><dd>Editar arquivo, rodar comando, acessar rede.</dd></div>
+        <div><dt>O que fica registrado</dt><dd>Diff, resultados de teste, commits, log.</dd></div>
+        <div><dt>Como prova</dt><dd>Compilação, teste, lint, revisão do diff.</dd></div>
+        <div><dt>Quando para</dt><dd>Teste passou, orçamento estourado ou aprovação pendente.</dd></div>
+      </dl>
+    </article>
+
+    <article class="topico">
+      <h4>Claude Code e Codex como exemplos</h4>
+      <p>Claude Code e Codex são exemplos concretos de harness de coding: programas que colocam um modelo dentro de um repositório, com leitura e edição de arquivos, execução de comandos, permissões e verificação. Nenhum dos dois define o conceito. O conceito é o desenho: contexto, ferramentas, loop, permissão, estado, verificação e limite. São exemplos porque tornam o desenho visível, não porque o esgotam.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Variações do mesmo desenho</h4>
+      <p>Cursor, Aider, OpenHands e outros agentes de código partem da mesma anatomia e fazem escolhas diferentes: onde o loop roda, quanto passa por revisão humana, como a permissão é pedida, o que fica registrado. A comparação útil não é de features; é de posição em cada uma das quatro perguntas: o que vê, o que pode fazer, como prova, quando para.</p>
+    </article>
+
+    <article class="topico">
+      <h4>O que observar quando usar</h4>
+      <p>Plano, ferramenta chamada, diff, teste, permissão pedida e ponto de parada. O trace é a aula. Quem olha só o resultado vê mágica; quem olha a trajetória vê a harness trabalhando. Antes de aceitar um diff, pergunte o que o agente leu, o que executou e qual foi a última verificação que passou.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Onde o coding harness começa a falhar</h4>
+      <p>Base grande: o arquivo certo não cabe no contexto e a busca precisa acertar. Memória entre sessões: o que foi aprendido ontem não está no contexto de hoje. Tarefa longa: a compactação e o orçamento cobram o preço no meio do caminho. Informação fora do repositório: a decisão depende de uma conversa, de um contrato ou de um número que não está em arquivo nenhum. Em cada um desses casos, a prova barata se enfraquece. Aqui é só o gancho; o ponto 5 desenvolve.</p>
+    </article>
+
+    <article class="topico">
+      <h4>Erro comum</h4>
+      <p>Confundir a facilidade do coding harness com a facilidade do problema. A prova é barata; encontrar a causa continua difícil.</p>
+    </article>
+
+    <h3>Demonstração</h3>
+    <p>Comparar o loop do Ponto 2 com o Claude Code ou o Codex fazendo a mesma tarefa. Mesmo repositório, mesmo teste falhando, mesma definição de pronto. Acompanhar o trace dos dois. O que se encontra é a mesma sequência (ler, editar, testar, observar, parar) com ferramentas e verificadores especializados. A diferença é de peças, não de natureza: o produto é a mesma anatomia em um ambiente onde a verdade é barata.</p>
+
+    <div class="saida">
+      <p class="rotulo">O aluno sai sabendo</p>
+      <p>Coding harness é um harness geral em um ambiente onde a verdade é barata.</p>
+    </div>
+    <p class="transicao"><strong>Transição para o ponto 5.</strong> Até aqui o harness funciona porque o ambiente dá prova barata. O ponto 5 começa quando essa prova acaba.</p>
+    <p class="voltar"><a href="#mapa">Voltar ao mapa</a></p>
+  </section>
+
+  <section class="secao" id="fora">
+    <h2>O que não entra nestes quatro pontos</h2>
+    <p>Excluir também é desenhar o curso. Ficam fora, e só aparecem como parêntese quando ajudam a nomear uma peça:</p>
+    <ul class="lista">
+      <li>Instalação, configuração, flags e "melhores prompts": são ofício do uso diário, mudam com a versão e não explicam o mecanismo.</li>
+      <li>Comparação de features de Claude Code contra Codex: envelhece na próxima versão e troca mecanismo por catálogo.</li>
+      <li>Catálogo de MCPs ou frameworks: ferramenta não é arquitetura.</li>
+      <li>Como implementar loop, schema de ferramenta, JSONL ou suíte de avaliação: é outro curso, o de construção de harness.</li>
+      <li>Multiagente, fine-tuning, RAG e execução durável como tópicos próprios: cada um abre uma aula inteira; aqui só entram se forem necessários para explicar um limite.</li>
+    </ul>
+    <p>Os produtos citados servem como exemplo de harness de coding. Não há comparação de features neste material.</p>
+  </section>
+
+  <section class="secao" id="gancho">
+    <h2>Gancho para o ponto 5</h2>
+    <p>Os quatro pontos se sustentam em uma condição: o ambiente devolve uma resposta binária e barata. O teste passa ou falha. Quando essa condição some, a harness continua a mesma, mas a pergunta "como ele prova" fica sem resposta imediata. O ponto 5 começa aí: o que ocupa o lugar do teste quando o ambiente para de dar prova barata?</p>
+    <div class="bloco-tese">
+      <p class="rotulo">Tese do curso</p>
+      <p>O LLM é o teto; a harness é o processo; entender a harness é saber onde o processo para.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>Do LLM ao harness · Estrutura dos pontos 1 a 4</p>
+    <p>Material de preparação para o professor. Dezembro de 2026.</p>
+    <p><a href="curso-sistemas-agenticos-pontos-1-4.pdf" type="application/pdf">Abrir o PDF (13 páginas)</a></p>
+  </div>
+</footer>
+</body>
+</html>
