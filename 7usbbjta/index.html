@@ -91,6 +91,18 @@ dl.pares dd{margin:0}
 .voltar{margin:.55rem 0 0;font-family:var(--sans);font-size:.84rem}
 .voltar a{text-decoration:none;border-bottom:1px solid var(--linha);padding-bottom:1px}
 
+.figura-harness{margin:1.6rem 0 .4rem}
+.figura-abrir{display:block;text-decoration:none}
+.figura-harness img{display:block;width:100%;height:auto;border:1px solid var(--linha);border-radius:16px;background:var(--cartao)}
+.figura-abrir:hover img{border-color:var(--acento)}
+.figura-abrir:focus-visible{outline:3px solid #7fb3a4;outline-offset:3px;border-radius:16px}
+.figura-harness figcaption{margin:.95rem 0 0}
+.figura-legenda{margin:0 0 .5rem;font-size:1.06rem;line-height:1.5}
+.figura-links{font-family:var(--sans);font-size:.86rem;color:var(--suave);margin:0;line-height:1.5}
+.figura-links a{text-decoration:none;border-bottom:1px solid var(--linha);padding-bottom:1px}
+.figura-links a:hover{border-color:var(--acento)}
+.figura-nota{font-family:var(--sans);font-size:.8rem;color:var(--suave);margin:.45rem 0 0;line-height:1.5}
+
 .mapa-pontos{list-style:none;margin:.3rem 0 1.4rem;padding:0;display:grid;gap:.75rem;counter-reset:mp}
 .mapa-pontos li{background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:.8rem .95rem}
 .mapa-pontos a{display:block;text-decoration:none;color:var(--tinta);font-family:var(--sans);font-weight:700;line-height:1.35;font-size:1rem}
@@ -112,6 +124,9 @@ footer a{color:#cfe3da}
 @media (min-width:900px){
   .topico{padding-left:1.15rem}
 }
+@media (min-width:860px){
+  .figura-harness{margin-left:calc((100% - min(1100px, 100vw - 48px)) / 2);margin-right:calc((100% - min(1100px, 100vw - 48px)) / 2)}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .btn{transition:none}
@@ -121,6 +136,7 @@ footer a{color:#cfe3da}
   .capa h1,.sub,.tese,.capa .meta,.btn-nota{color:#000}
   nav.indice,.voltar{display:none}
   .secao{break-inside:avoid-page}
+  .figura-harness{margin-left:0;margin-right:0}
   footer{background:#fff;color:#000}
 }
 </style>
@@ -148,6 +164,7 @@ footer a{color:#cfe3da}
       <li><a href="#ponto-2">2. Do LLM ao agente</a></li>
       <li><a href="#ponto-3">3. Harness</a></li>
       <li><a href="#ponto-4">4. Harness de coding</a></li>
+      <li><a href="#diagrama">Diagrama</a></li>
       <li><a href="#fora">O que não entra</a></li>
       <li><a href="#gancho">Gancho do ponto 5</a></li>
     </ol>
@@ -428,6 +445,25 @@ footer a{color:#cfe3da}
     </div>
     <p class="transicao"><strong>Transição para o ponto 5.</strong> Até aqui o harness funciona porque o ambiente dá prova barata. O ponto 5 começa quando essa prova acaba.</p>
     <p class="voltar"><a href="#mapa">Voltar ao mapa</a></p>
+  </section>
+
+  <section class="secao" id="diagrama">
+    <p class="rotulo">Diagrama</p>
+    <h2>O harness em volta do modelo</h2>
+    <p>O modelo é a política: recebe o contexto e escolhe a próxima ação. A harness é o programa em volta dele: monta o que o modelo vê, controla o que pode fazer, repete o loop, guarda o estado, exige a prova, impõe limites e registra o que aconteceu. Fora da harness ficam o ambiente, onde a ação acontece, e a avaliação, que usa o log e a verificação para melhorar a harness.</p>
+    <figure class="figura-harness">
+      <a class="figura-abrir" href="harness-teorico.png" target="_blank" rel="noopener" aria-label="Abrir o diagrama do harness em tamanho maior">
+        <picture>
+          <source media="(max-width: 859px)" srcset="harness-teorico-mobile.svg" type="image/svg+xml">
+          <img src="harness-teorico.svg" width="1380" height="1072" decoding="async" alt="Diagrama conceitual: no centro, o bloco escuro do modelo, a política que prevê o próximo token e escolhe a ação. Em volta dele, na camada interna da harness: contexto (o que o modelo vê), ferramentas (o que pode fazer), loop (como continua) e permissões (o que pode e não pode). Ainda dentro da harness, na camada externa: estado, verificação, limites e log/trace. Fora da harness: ambiente, o mundo real, e avaliação, em bloco tracejado ligado ao log e à verificação.">
+        </picture>
+      </a>
+      <figcaption>
+        <p class="figura-legenda"><strong>O modelo é a política.</strong> A harness é o resto: o que ele vê, o que pode fazer, como repete, como prova e quando para.</p>
+        <p class="figura-links"><a href="harness-teorico.png" target="_blank" rel="noopener">Abrir em tamanho maior (PNG)</a> · <a href="harness-teorico.svg" target="_blank" rel="noopener">SVG vetorial</a> · <a href="harness-teorico-mobile.png" target="_blank" rel="noopener">PNG vertical (celular)</a></p>
+        <p class="figura-nota">Bloco escuro: o modelo. Blocos verdes: camada interna da harness. Blocos claros: camada externa, ainda dentro da harness. Fora do contorno verde: ambiente e avaliação. Linhas pontilhadas: registro no log. Linhas tracejadas: insumos da avaliação.</p>
+      </figcaption>
+    </figure>
   </section>
 
   <section class="secao" id="fora">
